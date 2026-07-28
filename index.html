@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant LE DUELLAS | Cuisine Périgourdine & Spécialités Gourmandes</title>
+    <meta name="description" content="Découvrez Le Duellas à Saint-Martial-d'Artenset. Cuisine traditionnelle périgourdine, planches généreuses et ambiance chaleureuse au bord de l'eau.">
+    <!-- Google Fonts & Font Awesome -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #c29b38;
+            --primary-dark: #9a7824;
+            --bg-dark: #121518;
+            --bg-card: #1c2126;
+            --bg-light: #f7f5f0;
+            --text-light: #f8f9fa;
+            --text-muted: #a0aab2;
+            --text-dark: #2c3238;
+            --accent-red: #8b2626;
+            --radius-lg: 16px;
+            --radius-md: 8px;
+            --shadow: 0 10px 30px rgba(0,0,0,0.3);
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .font-heading {
+            font-family: 'Cinzel', serif;
+            letter-spacing: 0.5px;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* --- NAVIGATION --- */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1.2rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(18, 21, 24, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            transition: var(--transition);
+        }
+
+        .navbar.scrolled {
+            padding: 0.8rem 5%;
+            background: rgba(18, 21, 24, 0.98);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-text {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            font-size: 0.95rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after, .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 0.75rem 1.6rem;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: #fff;
+            box-shadow: 0 4px 15px rgba(194, 155, 56, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(194, 155, 56, 0.5);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-light);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            min-height: 650px;
+            background: linear-gradient(rgba(18, 21, 24, 0.65), rgba(18, 21, 24, 0.85)), 
+                        url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 1rem;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            margin-top: 60px;
+        }
+
+        .badge-rating {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(8px);
+            padding: 8px 16px;
+            border-radius: 50px;
+            border: 1px solid rgba(255,255,255,0.2);
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .stars {
+            color: #ffc107;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4.8rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+            color: #ffffff;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            font-size: clamp(1.1rem, 2vw, 1.4rem);
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* --- SECTIONS COMMON --- */
+        section {
+            padding: 6rem 5%;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 4rem auto;
+        }
+
+        .section-subtitle {
+            color: var(--primary);
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            color: var(--text-light);
+            margin-bottom: 1rem;
+        }
+
+        .divider {
+            height: 3px;
+            width: 60px;
+            background: var(--primary);
+            margin: 0 auto;
+            border-radius: 2px;
+        }
+
+        /* --- ABOUT SECTION --- */
+        .about {
+            background-color: #171b1e;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 480px;
+            object-fit: cover;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow);
+        }
+
+        .about-badge {
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            background: var(--bg-card);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 1.5rem;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        .about-badge .price {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            font-family: 'Cinzel', serif;
+        }
+
+        .about-badge .text {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .about-text h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .about-text p {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+        }
+
+        .features-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.95rem;
+        }
+
+        .feature-item i {
+            color: var(--primary);
+        }
+
+        /* --- MENU SECTION --- */
+        .menu-nav {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 10px 20px;
+            background: var(--bg-card);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: var(--text-muted);
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .tab-btn:hover, .tab-btn.active {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .menu-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: var(--transition);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.5);
+            border-color: rgba(194, 155, 56, 0.3);
+        }
+
+        .menu-card-img {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+            position: relative;
+        }
+
+        .pop-tag {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: var(--primary);
+            color: #fff;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        }
+
+        .menu-card-body {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .menu-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 0.5rem;
+        }
+
+        .menu-card-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-light);
+        }
+
+        .menu-card-price {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary);
+            font-family: 'Cinzel', serif;
+        }
+
+        .menu-card-desc {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+
+        /* --- GALLERY SECTION --- */
+        .gallery {
+            background: #171b1e;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            height: 250px;
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            display: flex;
+            align-items: flex-end;
+            padding: 1.5rem;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-overlay p {
+            font-weight: 600;
+            color: #fff;
+        }
+
+        /* --- REVIEWS SECTION --- */
+        .reviews-container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .reviews-stats {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            margin-bottom: 3rem;
+            border: 1px solid rgba(255,255,255,0.05);
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        .big-score {
+            text-align: center;
+        }
+
+        .big-score .number {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: var(--text-light);
+            line-height: 1;
+            font-family: 'Cinzel', serif;
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .review-card {
+            background: var(--bg-card);
+            padding: 1.8rem;
+            border-radius: var(--radius-lg);
+            border: 1px solid rgba(255,255,255,0.05);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .review-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 1rem;
+        }
+
+        .avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        .reviewer-info h4 {
+            font-size: 1rem;
+            color: var(--text-light);
+        }
+
+        .reviewer-info span {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .review-body {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            font-style: italic;
+            margin-bottom: 1rem;
+        }
+
+        /* --- INFO & CONTACT --- */
+        .contact {
+            background: #171b1e;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .info-card {
+            background: var(--bg-card);
+            padding: 1.5rem;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: flex-start;
+            gap: 1.2rem;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .info-card i {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-top: 3px;
+        }
+
+        .info-card h4 {
+            margin-bottom: 0.3rem;
+            color: var(--text-light);
+        }
+
+        .info-card p, .info-card a {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .hours-list {
+            list-style: none;
+            width: 100%;
+        }
+
+        .hours-list li {
+            display: flex;
+            justify-content: space-between;
+            padding: 4px 0;
+            border-bottom: 1px dashed rgba(255,255,255,0.1);
+        }
+
+        .hours-list li:last-child {
+            border-bottom: none;
+        }
+
+        .map-container {
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            height: 100%;
+            min-height: 380px;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: #0d0f11;
+            padding: 3rem 5% 1.5rem 5%;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-socials {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .social-btn:hover {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .copyright {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            padding-top: 1.5rem;
+        }
+
+        /* --- RESPONSIVE MOBILE --- */
+        @media (max-width: 900px) {
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                right: -100%;
+                width: 80%;
+                height: calc(100vh - 70px);
+                background: var(--bg-dark);
+                flex-direction: column;
+                justify-content: center;
+                transition: var(--transition);
+                border-left: 1px solid rgba(255,255,255,0.1);
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .about-grid, .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-badge {
+                right: 10px;
+                bottom: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <nav class="navbar" id="navbar">
+        <div class="logo-container">
+            <i class="fa-solid fa-utensils" style="color: var(--primary); font-size: 1.4rem;"></i>
+            <span class="logo-text">Le Duellas</span>
+        </div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#accueil" class="active">Accueil</a></li>
+            <li><a href="#apropos">À propos</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#avis">Avis</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div style="display: flex; gap: 10px; align-items: center;">
+            <a href="tel:0553825981" class="btn btn-primary"><i class="fa-solid fa-phone"></i> <span class="phone-text">05 53 82 59 81</span></a>
+            <div class="menu-toggle" id="menuToggle">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="accueil">
+        <div class="hero-content">
+            <div class="badge-rating">
+                <div class="stars">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star-half-stroke"></i>
+                </div>
+                <span><strong>4.7</strong> / 5 sur Google (938 avis)</span>
+            </div>
+            <h1>RESTAURANT LE DUELLAS</h1>
+            <p>Cuisine traditionnelle gourmande, burgers maison & spécialités du Périgord au Moulin du Duellas.</p>
+            <div class="hero-cta">
+                <a href="#menu" class="btn btn-primary"><i class="fa-solid fa-book-open"></i> Découvrir le Menu</a>
+                <a href="#contact" class="btn btn-outline"><i class="fa-solid fa-location-dot"></i> Nous Trouver</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section class="about" id="apropos">
+        <div class="about-grid">
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=800&q=80" alt="Cadre du restaurant Le Duellas">
+                <div class="about-badge">
+                    <div class="price">20–30 €</div>
+                    <div class="text">Prix moyen par personne</div>
+                </div>
+            </div>
+            <div class="about-text">
+                <span class="section-subtitle">Authenticité & Convivialité</span>
+                <h2 class="section-title">Une pause gourmande au cœur du Périgord</h2>
+                <p>Niché au site du Moulin à Saint-Martial-d'Artenset, <strong>Le Duellas</strong> vous accueille dans un cadre naturel exceptionnel. Nous vous proposons une cuisine généreuse mettant en valeur les trésors du terroir et des créations gourmandes pour tous les goûts.</p>
+                <p>Que ce soit pour nos planches à partager, nos burgers montagnards ou nos viandes savoureuses, nous privilégions la fraîcheur et la convivialité.</p>
+                
+                <div class="features-list">
+                    <div class="feature-item"><i class="fa-solid fa-circle-check"></i> Repas sur place</div>
+                    <div class="feature-item"><i class="fa-solid fa-circle-check"></i> Plats Végétariens</div>
+                    <div class="feature-item"><i class="fa-solid fa-circle-check"></i> Produits Frais & Locaux</div>
+                    <div class="feature-item"><i class="fa-solid fa-circle-check"></i> Terrasses & Cadre Vert</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MENU SECTION -->
+    <section id="menu">
+        <div class="section-header">
+            <span class="section-subtitle">Nos Spécialités</span>
+            <h2 class="section-title">La Carte & Les Incontournables</h2>
+            <div class="divider"></div>
+        </div>
+
+        <div class="menu-nav">
+            <button class="tab-btn active" onclick="filterMenu('all')">Tout</button>
+            <button class="tab-btn" onclick="filterMenu('populaire')">Incontournables</button>
+            <button class="tab-btn" onclick="filterMenu('plats')">Plats & Burgers</button>
+            <button class="tab-btn" onclick="filterMenu('planches')">Planches</button>
+            <button class="tab-btn" onclick="filterMenu('desserts')">Desserts</button>
+        </div>
+
+        <div class="menu-grid" id="menuGrid">
+            <!-- Card 1 -->
+            <div class="menu-card" data-category="populaire planches">
+                <img src="https://images.unsplash.com/photo-1541529086526-db283c563270?auto=format&fit=crop&w=600&q=80" class="menu-card-img" alt="Planche Périgourdine">
+                <span class="pop-tag">Populaire</span>
+                <div class="menu-card-body">
+                    <div class="menu-card-header">
+                        <h3 class="menu-card-title">Planche Périgourdine</h3>
+                        <span class="menu-card-price">22.00 €</span>
+                    </div>
+                    <p class="menu-card-desc">Foie gras maison, gésiers confits, magret séché, rillettes de canard, toasts chaud et noix du Périgord.</p>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="menu-card" data-category="populaire plats">
+                <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80" class="menu-card-img" alt="Burger Montagnard">
+                <span class="pop-tag">Populaire</span>
+                <div class="menu-card-body">
+                    <div class="menu-card-header">
+                        <h3 class="menu-card-title">Burger Montagnard</h3>
+                        <span class="menu-card-price">18.50 €</span>
+                    </div>
+                    <p class="menu-card-desc">Steak haché de bœuf race à viande, fromage Reblochon fondu, lard grillé, oignons confits & frites maison.</p>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="menu-card" data-category="populaire plats">
+                <img src="https://images.unsplash.com/photo-1600891964092-4316c288032e?auto=format&fit=crop&w=600&q=80" class="menu-card-img" alt="Pavé de Bœuf">
+                <span class="pop-tag">Populaire</span>
+                <div class="menu-card-body">
+                    <div class="menu-card-header">
+                        <h3 class="menu-card-title">Pavé de Bœuf au Reblochon</h3>
+                        <span class="menu-card-price">21.00 €</span>
+                    </div>
+                    <p class="menu-card-desc">Pavé de bœuf tendre, sauce crémeuse au Reblochon AOP, servi avec frites maison croustillantes.</p>
+                </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="menu-card" data-category="plats">
+                <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80" class="menu-card-img" alt="Souris d'Agneau">
+                <div class="menu-card-body">
+                    <div class="menu-card-header">
+                        <h3 class="menu-card-title">Souris d'Agneau Confite</h3>
+                        <span class="menu-card-price">23.50 €</span>
+                    </div>
+                    <p class="menu-card-desc">Mijotée doucement pendant des heures, jus corsé au thym et écrasé de pommes de terre.</p>
+                </div>
+            </div>
+
+            <!-- Card 5 -->
+            <div class="menu-card" data-category="populaire planches">
+                <img src="https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=600&q=80" class="menu-card-img" alt="Planche de la Mer">
+                <span class="pop-tag">Populaire</span>
+                <div class="menu-card-body">
+                    <div class="menu-card-header">
+                        <h3 class="menu-card-title">Planche de la Mer</h3>
+                        <span class="menu-card-price">20.00 €</span>
+                    </div>
+                    <p class="menu-card-desc">Saumon fumé, crevettes marinées, rillettes de poisson, tarama et sauces maison avec toasts.</p>
+                </div>
+            </div>
+
+            <!-- Card 6 -->
+            <div class="menu-card" data-category="plats">
+                <img src="https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=600&q=80" class="menu-card-img" alt="Carpaccio de Bœuf">
+                <div class="menu-card-body">
+                    <div class="menu-card-header">
+                        <h3 class="menu-card-title">Carpaccio de Bœuf</h3>
+                        <span class="menu-card-price">16.00 €</span>
+                    </div>
+                    <p class="menu-card-desc">Tranches fines de bœuf frais, copeaux de parmesan, huile d'olive, pesto & frites fraîches.</p>
+                </div>
+            </div>
+
+            <!-- Card 7 -->
+            <div class="menu-card" data-category="plats">
+                <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=600&q=80" class="menu-card-img" alt="Salade Périgourdine">
+                <div class="menu-card-body">
+                    <div class="menu-card-header">
+                        <h3 class="menu-card-title">Salade Périgourdine</h3>
+                        <span class="menu-card-price">17.50 €</span>
+                    </div>
+                    <p class="menu-card-desc">Salade croquante, gésiers tièdes, cabécou chaud sur toast, cerneaux de noix et vinaigrette à la moutarde à l'ancienne.</p>
+                </div>
+            </div>
+
+            <!-- Card 8 -->
+            <div class="menu-card" data-category="populaire desserts">
+                <img src="https://images.unsplash.com/photo-1470124182917-cc6e71b22ecc?auto=format&fit=crop&w=600&q=80" class="menu-card-img" alt="Crème Brûlée">
+                <span class="pop-tag">Dessert</span>
+                <div class="menu-card-body">
+                    <div class="menu-card-header">
+                        <h3 class="menu-card-title">Crème Brûlée à la Vanille</h3>
+                        <span class="menu-card-price">7.50 €</span>
+                    </div>
+                    <p class="menu-card-desc">Vanille de Bourbon, caramélisée à la minute sous vos yeux.</p>
+                </div>
+            </div>
+
+            <!-- Card 9 -->
+            <div class="menu-card" data-category="desserts">
+                <img src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=600&q=80" class="menu-card-img" alt="Café Gourmand">
+                <div class="menu-card-body">
+                    <div class="menu-card-header">
+                        <h3 class="menu-card-title">Café Gourmand</h3>
+                        <span class="menu-card-price">8.50 €</span>
+                    </div>
+                    <p class="menu-card-desc">Café espresso accompagné de son assortiment de 4 mini desserts du chef.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="gallery">
+        <div class="section-header">
+            <span class="section-subtitle">Aperçu</span>
+            <h2 class="section-title">L'Ambiance & Les Plats</h2>
+            <div class="divider"></div>
+        </div>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=600&q=80" alt="Salle du restaurant">
+                <div class="gallery-overlay"><p>Salle Chaleureuse</p></div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=600&q=80" alt="Burger Gourmand">
+                <div class="gallery-overlay"><p>Burgers Généreux</p></div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=600&q=80" alt="Planche apéritive">
+                <div class="gallery-overlay"><p>Planches à Partager</p></div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=600&q=80" alt="Cadre extérieur">
+                <div class="gallery-overlay"><p>Environnement Naturel</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- REVIEWS SECTION -->
+    <section id="avis">
+        <div class="section-header">
+            <span class="section-subtitle">Temoignages</span>
+            <h2 class="section-title">Avis de nos Clients</h2>
+            <div class="divider"></div>
+        </div>
+
+        <div class="reviews-container">
+            <div class="reviews-stats">
+                <div class="big-score">
+                    <div class="number">4.7</div>
+                    <div class="stars">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star-half-stroke"></i>
+                    </div>
+                    <span style="color: var(--text-muted); font-size: 0.85rem;">Basé sur 938 avis Google</span>
+                </div>
+                <div>
+                    <p><i class="fa-solid fa-quote-left" style="color: var(--primary);"></i> "Très belle expérience, cadre magnifique et cuisine gourmande !"</p>
+                </div>
+            </div>
+
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="avatar">LC</div>
+                        <div class="reviewer-info">
+                            <h4>Laurence Colonna-Cesari</h4>
+                            <span>Local Guide · 367 avis</span>
+                        </div>
+                    </div>
+                    <div class="stars" style="font-size: 0.85rem; margin-bottom: 0.5rem;">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="review-body">"Nous avons globalement passé un bon moment en famille. Les plats sont très bons, les ingrédients frais, des propositions variées y compris végétariennes..."</p>
+                    <span style="font-size: 0.75rem; color: var(--text-muted);">Visité en août 2025</span>
+                </div>
+
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="avatar">AB</div>
+                        <div class="reviewer-info">
+                            <h4>Agnès Beccari Grelet</h4>
+                            <span>Local Guide · 82 avis</span>
+                        </div>
+                    </div>
+                    <div class="stars" style="font-size: 0.85rem; margin-bottom: 0.5rem;">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="review-body">"Une superbe adresse et un rapport qualité prix imbattable. Pour 20€, apéritif vin de noix, délicieuse soupe, Parmentier de canard, desserts, vin et café. Personnel et cadre au top !"</p>
+                    <span style="font-size: 0.75rem; color: var(--text-muted);">Visité en février 2025</span>
+                </div>
+
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="avatar">IG</div>
+                        <div class="reviewer-info">
+                            <h4>izora gamin</h4>
+                            <span>1 avis</span>
+                        </div>
+                    </div>
+                    <div class="stars" style="font-size: 0.85rem; margin-bottom: 0.5rem;">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="review-body">"Très belle expérience dans ce restaurant ! L’accueil a été vraiment excellent, on se sent tout de suite à l’aise. Le service est tout aussi remarquable, avec un personnel très gentil et souriant."</p>
+                    <span style="font-size: 0.75rem; color: var(--text-muted);">Visité récente</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT & HOURS -->
+    <section class="contact" id="contact">
+        <div class="section-header">
+            <span class="section-subtitle">Pratique</span>
+            <h2 class="section-title">Infos, Horaires & Accès</h2>
+            <div class="divider"></div>
+        </div>
+
+        <div class="contact-grid">
+            <div class="contact-info">
+                <div class="info-card">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <div>
+                        <h4>Adresse</h4>
+                        <p>Moulin du Duellas, 24700 Saint-Martial-d'Artenset</p>
+                        <p style="font-size: 0.8rem; color: var(--text-muted);">Code Plus : 26HF+WW Saint-Martial-d'Artenset</p>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <i class="fa-solid fa-phone"></i>
+                    <div>
+                        <h4>Téléphone</h4>
+                        <p><a href="tel:0553825981" style="color: var(--primary); font-weight: 600;">05 53 82 59 81</a></p>
+                        <p style="font-size: 0.85rem;">Réservations vivement conseillées</p>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <i class="fa-solid fa-clock"></i>
+                    <div style="width: 100%;">
+                        <h4>Horaires d'ouverture</h4>
+                        <ul class="hours-list">
+                            <li><span>Lundi</span> <span>Fermé</span></li>
+                            <li><span>Mardi</span> <span style="color: var(--accent-red);">Fermé</span></li>
+                            <li><span>Mercredi</span> <span>12:00 - 15:00</span></li>
+                            <li><span>Jeudi</span> <span>12:00 - 14:30 | 19:00 - 22:00</span></li>
+                            <li><span>Vendredi</span> <span>12:00 - 14:30 | 19:00 - 22:30</span></li>
+                            <li><span>Samedi</span> <span>12:00 - 15:00 | 19:00 - 23:00</span></li>
+                            <li><span>Dimanche</span> <span>12:00 - 15:30</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="map-container">
+                <!-- Google Maps Embed -->
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2819.8213892795856!2d0.2114772!3d45.0287515!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47ff56fa5f7ad74d%3A0xb35a3962629cb8e1!2sMoulin%20du%20Duellas!5e0!3m2!1sfr!2sfr!4v1700000000000!5m2!1sfr!2sfr" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-content">
+            <div class="logo-container">
+                <span class="logo-text">LE DUELLAS</span>
+            </div>
+            <p style="color: var(--text-muted); max-width: 500px;">Cuisine du Périgord, burgers gourmands et planches à partager au site du Moulin.</p>
+            <div class="footer-socials">
+                <a href="#" class="social-btn"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#" class="social-btn"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" class="social-btn"><i class="fa-solid fa-globe"></i></a>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2026 Restaurant LE DUELLAS - Tous droits réservés.
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT INTEGRATED -->
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = id('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile Menu Toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            const icon = menuToggle.querySelector('i');
+            if(navLinks.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-xmark');
+            } else {
+                icon.classList.remove('fa-xmark');
+                icon.classList.add('fa-bars');
+            }
+        });
+
+        // Close mobile nav on link click
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                const icon = menuToggle.querySelector('i');
+                if(icon) {
+                    icon.classList.remove('fa-xmark');
+                    icon.classList.add('fa-bars');
+                }
+            });
+        });
+
+        // Menu Filtering
+        function filterMenu(category) {
+            const cards = document.querySelectorAll('.menu-card');
+            const buttons = document.querySelectorAll('.tab-btn');
+
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            cards.forEach(card => {
+                const categories = card.getAttribute('data-category');
+                if (category === 'all' || categories.includes(category)) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        function id(e) { return document.getElementById(e); }
+    </script>
+</body>
+</html>
